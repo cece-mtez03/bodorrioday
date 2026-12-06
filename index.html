@@ -11,13 +11,13 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body class="is-locked">
+<body>
   <main id="app">
 
-    <!-- PORTADA / PUERTAS -->
+    <!-- PORTADA: PUERTAS + IMAGEN -->
     <section class="entrance" id="entrance" aria-label="Entrada a la boda">
-      <div class="entrance-background" aria-hidden="true">
-        <img class="opening-image" src="assets/opening.png" alt="">
+      <div class="entrance-background">
+        <img class="opening-image" src="assets/opening.png" alt="Conchi y Sergio, 06 · 03 · 2027. Nos casamos">
       </div>
 
       <div class="doors" id="doors">
@@ -30,87 +30,89 @@
         <span>Toca para abrir</span>
       </button>
 
-      <a class="scroll-cue" href="#ubicacion" aria-label="Ver la información de la boda">
-        <span>Desliza</span>
-        <i aria-hidden="true">↓</i>
-      </a>
+      <button class="enter-button" id="enterButton" type="button" tabindex="-1">
+        <span class="open-button__icon">✦</span>
+        <span>Toca para entrar</span>
+      </button>
     </section>
 
-    <!-- CONTENIDO -->
-    <section class="home" id="home" aria-hidden="true">
+    <!-- APP: MENÚ + VISTAS -->
+    <section class="home" id="home" hidden>
 
-      <!-- UBICACIÓN -->
-      <section class="content-section" id="ubicacion">
-        <p class="section-kicker">El lugar</p>
-        <h3>Ubicación</h3>
+      <!-- VISTA: MENÚ DE TARJETAS -->
+      <div class="view" id="menuView">
+        <header class="hero">
+          <p class="hero__date">06 · 03 · 2027</p>
+          <h2>Conchi <span>&amp;</span> Sergio</h2>
+          <p>Bienvenidos a nuestro gran día</p>
+        </header>
 
-        <a class="location-card" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer" aria-label="Abrir la ubicación en Google Maps">
-          <img src="assets/larache.png" alt="Larache, el lugar de la celebración" loading="lazy">
-        </a>
+        <nav class="menu" aria-label="Información de la boda">
 
-        <a class="button" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">⌖</span> Ver mapa y cómo llegar
-        </a>
-      </section>
+          <a class="menu-card menu-card--image" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
+            <img src="assets/larache.png" alt="Larache, el lugar de la celebración" loading="lazy">
+            <span class="menu-card__body">
+              <span class="menu-card__icon">⌖</span>
+              <span>
+                <strong>Ubicación</strong>
+                <small>Toca para ver el mapa y cómo llegar</small>
+              </span>
+            </span>
+          </a>
 
-      <!-- EL DÍA -->
-      <section class="content-section" id="dia">
-        <p class="section-kicker">06 · 03 · 2027</p>
-        <h3>El día</h3>
+          <button class="menu-card" id="openDay" type="button">
+            <span class="menu-card__icon">◷</span>
+            <span>
+              <strong>El día</strong>
+              <small>Todo lo que ocurrirá</small>
+            </span>
+          </button>
 
-        <ol class="timeline">
-          <li>
-            <time>12:00</time>
-            <span>Ceremonia</span>
-          </li>
-          <li>
-            <time>13:00</time>
-            <span>Cóctel</span>
-          </li>
-          <li>
-            <time>15:00</time>
-            <span>Banquete</span>
-          </li>
-          <li>
-            <time>18:00</time>
-            <span>¡Fiesta!</span>
-          </li>
-          <li>
-            <time>21:00</time>
-            <span>Recena</span>
-          </li>
-          <li>
-            <time>22:00</time>
-            <span>Despedida</span>
-          </li>
-        </ol>
-      </section>
+          <a class="menu-card" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
+            <span class="menu-card__icon">▧</span>
+            <span>
+              <strong>Álbum</strong>
+              <small>Comparte y descubre nuestras fotos</small>
+            </span>
+          </a>
 
-      <!-- ÁLBUM -->
-      <section class="content-section" id="album">
-        <p class="section-kicker">Recuerdos</p>
-        <h3>Álbum</h3>
-        <p>Comparte y descubre nuestras fotos.</p>
-        <a class="button" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">▧</span> Abrir el álbum
-        </a>
-      </section>
+          <a class="menu-card menu-card--solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            <span class="menu-card__icon">✓</span>
+            <span>
+              <strong>Confirma tu asistencia</strong>
+              <small>Nos hace mucha ilusión saber que vienes</small>
+            </span>
+          </a>
+        </nav>
 
-      <!-- CONFIRMA ASISTENCIA -->
-      <section class="content-section" id="asistencia">
-        <p class="section-kicker">Te esperamos</p>
-        <h3>Confirma tu asistencia</h3>
-        <p>Nos hace mucha ilusión saber que vienes.</p>
-        <a class="button button--solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">✓</span> Confirmar asistencia
-        </a>
-      </section>
+        <footer class="footer">
+          <p>Con cariño</p>
+          <span>C &amp; S</span>
+          <p>06 · 03 · 2027</p>
+        </footer>
+      </div>
 
-      <footer class="footer">
-        <p>Con cariño</p>
-        <span>C &amp; S</span>
-        <p>06 · 03 · 2027</p>
-      </footer>
+      <!-- VISTA: EL DÍA -->
+      <div class="view" id="dayView" hidden>
+        <button class="home-button" id="homeButton" type="button">
+          <span aria-hidden="true">⌂</span> Inicio
+        </button>
+
+        <section class="day">
+          <p class="section-kicker">06 · 03 · 2027</p>
+          <h3>El día</h3>
+
+          <ol class="timeline">
+            <li><time>12:00</time><span>Ceremonia</span></li>
+            <li><time>13:00</time><span>Cóctel</span></li>
+            <li><time>15:00</time><span>Banquete</span></li>
+            <li><time>18:00</time><span>¡Fiesta!</span></li>
+            <li><time>21:00</time><span>Recena</span></li>
+            <li><time>22:00</time><span>Despedida</span></li>
+          </ol>
+        </section>
+      </div>
+
     </section>
 
   </main>

@@ -1,27 +1,36 @@
 /* =========================================================
    BODORRIO DAY · JavaScript
+   Flujo: puertas → imagen de portada → menú de tarjetas → vistas
    ========================================================= */
 
 const entrance = document.querySelector("#entrance");
 const doors = document.querySelector("#doors");
 const openButton = document.querySelector("#openButton");
+const enterButton = document.querySelector("#enterButton");
 const home = document.querySelector("#home");
+const menuView = document.querySelector("#menuView");
+const dayView = document.querySelector("#dayView");
+const openDay = document.querySelector("#openDay");
+const homeButton = document.querySelector("#homeButton");
 
 let isOpen = false;
+let isReady = false;
+let hasEntered = false;
+
+/* ---------- 1. Abrir las puertas ---------- */
 
 function openDoors() {
   if (isOpen) return;
 
   isOpen = true;
-
   entrance.classList.add("is-open");
 
-  // Tras la apertura, se desbloquea el scroll y se muestran las secciones.
+  // Cuando la animación termina, se puede pulsar para entrar al menú.
   window.setTimeout(() => {
-    document.body.classList.remove("is-locked");
-    home.classList.add("is-visible");
-    home.setAttribute("aria-hidden", "false");
-  }, 1050);
+    isReady = true;
+    entrance.classList.add("is-ready");
+    enterButton.tabIndex = 0;
+  }, 1800);
 }
 
 doors.addEventListener("click", openDoors);
@@ -34,3 +43,34 @@ doors.addEventListener("keydown", (event) => {
     openDoors();
   }
 });
+
+/* ---------- 2. Entrar al menú ---------- */
+
+function enterMenu() {
+  if (!isReady || hasEntered) return;
+
+  hasEntered = true;
+  entrance.classList.add("is-leaving");
+
+  window.setTimeout(() => {
+    entrance.hidden = true;
+    home.hidden = false;
+    window.scrollTo(0, 0);
+
+    // Siguiente frame para que la transición de entrada se aplique.
+    requestAnimationFrame(() => home.classList.add("is-visible"));
+  }, 700);
+}
+
+entrance.addEventListener("click", enterMenu);
+
+/* ---------- 3. Vistas: menú ↔ El día ---------- */
+
+function showView(view) {
+  menuView.hidden = view !== "menu";
+  dayView.hidden = view !== "day";
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+openDay.addEventListener("click", () => showView("day"));
+homeButton.addEventListener("click", () => showView("menu"));

@@ -1,13 +1,32 @@
 # BodorrioDay · Conchi & Sergio
 
-Primera versión en HTML + CSS + JavaScript.
+Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
+
+## Cómo funciona
+
+1. La web arranca con unas puertas cerradas y el botón «Toca para abrir».
+2. Al hacer click, las puertas se abren y aparece la imagen de las montañas (`opening.png`) con la fecha.
+3. Al hacer click de nuevo («Toca para entrar») se pasa al menú de tarjetas.
+4. Desde el menú:
+   - **Ubicación**: tarjeta con la imagen de Larache; al pulsarla se abre Google Maps.
+   - **El día**: abre el horario (timeline vertical) y un botón **Inicio** para volver a las tarjetas.
+   - **Álbum**: abre el álbum de fotos compartido.
+   - **Confirma tu asistencia**: abre el formulario de confirmación.
 
 ## Estructura
 
-- `index.html` → estructura de la web.
-- `css/styles.css` → estética, responsive y animación 3D.
-- `js/app.js` → interacción de apertura.
+- `index.html` → estructura de la web y contenido de las secciones.
+- `css/styles.css` → estética, responsive, animación 3D de las puertas y timeline.
+- `js/app.js` → interacción de apertura de las puertas.
 - `assets/doors-horizontal.png` → ilustración horizontal de las puertas.
+- `assets/opening.png` → imagen que se descubre al abrir las puertas.
+- `assets/larache.png` → imagen de la tarjeta Ubicación.
+
+## Cómo editar
+
+- **Horarios del timeline**: en `index.html`, dentro de `<ol class="timeline">`, cada `<li>` tiene una hora (`<time>`) y un texto (`<span>`).
+- **Imágenes**: sustituye los archivos de `assets/` manteniendo el mismo nombre.
+- **Colores y tipografías**: variables `:root` al principio de `css/styles.css`.
 
 ## Abrir en VS Code
 
@@ -20,8 +39,11 @@ También puedes abrir `index.html` directamente en el navegador, aunque Live Ser
 
 ## Enlaces configurados
 
+Ubicación (Google Maps):
+https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6
+
 Álbum:
 https://photos.app.goo.gl/dNABcMGMeyC4RzkK8
 
-RSVP:
+Confirmar asistencia (formulario):
 https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog

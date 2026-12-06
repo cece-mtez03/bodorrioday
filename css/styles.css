@@ -32,11 +32,6 @@ body {
   font-family: "Montserrat", Arial, sans-serif;
 }
 
-/* Bloquea el scroll hasta que se abran las puertas */
-body.is-locked {
-  overflow: hidden;
-}
-
 button,
 a {
   -webkit-tap-highlight-color: transparent;
@@ -214,78 +209,239 @@ a {
   pointer-events: none;
 }
 
-/* ---------- Indicador de scroll ---------- */
+/* ---------- Entrar al menú ---------- */
 
-.scroll-cue {
+.enter-button {
   position: absolute;
-  z-index: 6;
+  z-index: 20;
   left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom));
+  bottom: max(28px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 9px;
+  padding: 11px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
   color: var(--ink);
+  background: rgba(241, 227, 199, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 5px 20px rgba(63, 66, 51, 0.08);
+  cursor: pointer;
   font-size: 10px;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  text-decoration: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.8s ease 1.8s;
+  transition: opacity 0.6s ease;
 }
 
-.scroll-cue i {
-  font-style: normal;
-  font-size: 18px;
-  animation: cue-bounce 1.8s ease-in-out infinite;
-}
-
-.entrance.is-open .scroll-cue {
-  opacity: 0.75;
+.entrance.is-ready .enter-button {
+  opacity: 1;
   pointer-events: auto;
+  animation: hint-pulse 2.4s ease-in-out infinite;
 }
 
-@keyframes cue-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(5px); }
+.entrance.is-ready {
+  cursor: pointer;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+
+.entrance {
+  transition: opacity 0.7s ease;
+}
+
+.entrance.is-leaving {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------- Home ---------- */
 
+.home[hidden],
+.view[hidden] {
+  display: none;
+}
+
 .home {
   display: block;
   max-width: 860px;
+  min-height: 100svh;
   margin: 0 auto;
-  padding: 20px 22px 50px;
+  padding: 60px 22px 50px;
   opacity: 0;
-  transform: translateY(25px);
-  pointer-events: none;
+  transform: translateY(18px);
   transition:
-    opacity 0.8s ease 0.2s,
-    transform 0.9s ease 0.2s;
+    opacity 0.8s ease,
+    transform 0.9s ease;
 }
 
 .home.is-visible {
   opacity: 1;
   transform: translateY(0);
-  pointer-events: auto;
 }
 
-/* ---------- Secciones ---------- */
-
-.content-section {
-  margin-top: 40px;
-  padding: 42px 4px 0;
-  border-top: 1px solid var(--line);
+.hero {
+  padding: 10px 0 32px;
   text-align: center;
-  scroll-margin-top: 20px;
 }
 
-.content-section:first-child {
-  margin-top: 0;
-  border-top: 0;
+.hero__date {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+}
+
+.hero h2 {
+  margin: 10px 0 5px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(50px, 10vw, 78px);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.hero h2 span {
+  font-size: 0.7em;
+}
+
+.hero > p:last-child {
+  margin: 16px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 21px;
+}
+
+/* ---------- Tarjetas del menú ---------- */
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.menu-card {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  min-height: 86px;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: rgba(241, 227, 199, 0.72);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-2px);
+  background: rgba(247, 240, 226, 0.8);
+  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.08);
+}
+
+.menu-card__icon {
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.menu-card strong {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.menu-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* Tarjeta de ubicación: la imagen de Larache es la protagonista */
+.menu-card--image {
+  grid-column: 1 / -1;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+
+.menu-card--image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.menu-card__body {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* Tarjeta de confirmar asistencia */
+.menu-card--solid {
+  grid-column: 1 / -1;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.menu-card--solid:hover {
+  background: var(--ink);
+  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.18);
+}
+
+.menu-card--solid small {
+  color: inherit;
+  opacity: 0.78;
+}
+
+/* ---------- Vista: El día ---------- */
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.home-button:hover {
+  background: rgba(247, 240, 226, 0.8);
+  transform: translateY(-1px);
+}
+
+.home-button span {
+  font-size: 15px;
+}
+
+.day {
+  padding-top: 36px;
+  text-align: center;
 }
 
 .section-kicker {
@@ -296,76 +452,11 @@ a {
   text-transform: uppercase;
 }
 
-.content-section h3 {
+.day h3 {
   margin: 0 0 14px;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 40px;
   font-weight: 500;
-}
-
-.content-section > p:not(.section-kicker) {
-  max-width: 520px;
-  margin: 0 auto 22px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-/* ---------- Botones ---------- */
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 24px;
-  border: 1px solid var(--ink);
-  border-radius: 999px;
-  color: var(--ink);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-}
-
-.button:hover {
-  transform: translateY(-2px);
-  background: rgba(247, 240, 226, 0.8);
-  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.12);
-}
-
-.button--solid {
-  color: var(--white);
-  background: var(--ink);
-}
-
-.button--solid:hover {
-  background: var(--ink);
-  color: var(--white);
-}
-
-/* ---------- Ubicación ---------- */
-
-.location-card {
-  display: block;
-  margin: 0 auto 24px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  box-shadow: 0 10px 30px rgba(63, 66, 51, 0.12);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.location-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(63, 66, 51, 0.18);
-}
-
-.location-card img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* ---------- Timeline vertical ---------- */
@@ -464,6 +555,14 @@ a {
   .door--right {
     background-position: right center;
   }
+
+  .menu {
+    grid-template-columns: 1fr;
+  }
+
+  .home {
+    padding-top: 40px;
+  }
 }
 
 /* En pantallas verticales la imagen se ajusta al ancho para no recortar el texto */
@@ -491,8 +590,8 @@ a {
   .door,
   .opening-image,
   .open-button,
-  .scroll-cue,
-  .scroll-cue i,
+  .enter-button,
+  .entrance,
   .home {
     transition: none;
     animation: none;
