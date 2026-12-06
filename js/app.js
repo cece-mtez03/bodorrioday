@@ -13,6 +13,27 @@ const dayView = document.querySelector("#dayView");
 const openDay = document.querySelector("#openDay");
 const homeButton = document.querySelector("#homeButton");
 
+/* ---------- 0. Proporción real de las puertas (horizontal / vertical) ---------- */
+
+const portraitQuery = window.matchMedia("(orientation: portrait)");
+
+function updateDoorsRatio() {
+  const src = portraitQuery.matches
+    ? "assets/doors-vertical.png"
+    : "assets/doors-horizontal.png";
+  const img = new Image();
+
+  img.onload = () => {
+    if (img.naturalHeight) {
+      doors.style.setProperty("--doors-ratio", img.naturalWidth / img.naturalHeight);
+    }
+  };
+  img.src = src;
+}
+
+updateDoorsRatio();
+portraitQuery.addEventListener("change", updateDoorsRatio);
+
 let isOpen = false;
 let isReady = false;
 let hasEntered = false;

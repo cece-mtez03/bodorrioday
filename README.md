@@ -5,7 +5,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 ## Cómo funciona
 
 1. La web arranca con unas puertas cerradas y el botón «Toca para abrir».
-2. Al hacer click, las puertas se abren y aparece la imagen de las montañas (`opening.png`) con la fecha.
+2. Al hacer click, las puertas se abren y aparece la imagen de las montañas (`opening-horizontal.png` en horizontal y `opening-vertical.png` en vertical) con la fecha.
 3. Al hacer click de nuevo («Toca para entrar») se pasa al menú de tarjetas.
 4. El menú son cuatro cartas (estilo juego de cartas, marco verde y dorado; en móvil se desliza en horizontal):
    - **Ubicación**: tarjeta con la imagen de Larache; al pulsarla se abre Google Maps.
@@ -18,8 +18,8 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 - `index.html` → estructura de la web y contenido de las secciones.
 - `css/styles.css` → estética, responsive, animación 3D de las puertas y timeline.
 - `js/app.js` → interacción de apertura de las puertas.
-- `assets/doors-horizontal.png` → ilustración horizontal de las puertas.
-- `assets/opening.png` → imagen que se descubre al abrir las puertas.
+- `assets/doors-horizontal.png` / `assets/doors-vertical.png` → puertas para pantallas horizontales y verticales (móvil).
+- `assets/opening-horizontal.png` / `assets/opening-vertical.png` → imagen que se descubre al abrir las puertas (horizontal y vertical).
 - `assets/larache.png` → ilustración de la carta Ubicación.
 - `assets/dia.png` → ilustración de la carta El día.
 - `assets/album.png` → ilustración de la carta Álbum.

@@ -87,6 +87,14 @@ a {
 /* ---------- Puertas ---------- */
 
 .doors {
+  /*
+   * Las puertas se dibujan como una sola imagen "cover" partida en dos hojas.
+   * --doors-ratio = ancho / alto de la imagen (app.js lo ajusta al valor real).
+   */
+  --doors-ratio: 1.78;
+  --doors-h: max(max(100svh, 520px), calc(100vw / var(--doors-ratio)));
+  --doors-w: calc(var(--doors-h) * var(--doors-ratio));
+
   position: absolute;
   inset: 0;
   z-index: 5;
@@ -105,7 +113,7 @@ a {
   background-color: var(--paper-light);
   background-image: url("../assets/doors-horizontal.png");
   background-repeat: no-repeat;
-  background-size: 200% 100%;
+  background-size: var(--doors-w) var(--doors-h);
   box-shadow:
     inset 0 0 50px rgba(63, 66, 51, 0.08),
     0 0 30px var(--door-shadow);
@@ -129,13 +137,25 @@ a {
   pointer-events: none;
 }
 
+@media (orientation: portrait) {
+  .doors {
+    --doors-ratio: 0.667;
+  }
+
+  .door {
+    background-image: url("../assets/doors-vertical.png");
+  }
+}
+
 .door--left {
-  background-position: left center;
+  /* el centro de la imagen queda en el borde derecho de la hoja izquierda */
+  background-position: calc(50vw - var(--doors-w) / 2) center;
   transform-origin: left center;
 }
 
 .door--right {
-  background-position: right center;
+  /* el centro de la imagen queda en el borde izquierdo de la hoja derecha */
+  background-position: calc(var(--doors-w) / -2) center;
   transform-origin: right center;
 }
 
@@ -621,19 +641,6 @@ a {
     min-height: 100svh;
   }
 
-  /* Las puertas mantienen su proporción sin deformarse */
-  .door {
-    background-size: auto 100%;
-  }
-
-  .door--left {
-    background-position: left center;
-  }
-
-  .door--right {
-    background-position: right center;
-  }
-
   .menu {
     display: flex;
     gap: 16px;
@@ -657,21 +664,6 @@ a {
 
   .home {
     padding-top: 40px;
-  }
-}
-
-/* En pantallas verticales la imagen se ajusta al ancho para no recortar el texto */
-@media (max-aspect-ratio: 1/1) {
-  .opening-image {
-    height: auto;
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%) scale(1.04);
-    object-fit: contain;
-  }
-
-  .entrance.is-open .opening-image {
-    transform: translateY(-50%) scale(1);
   }
 }
 
