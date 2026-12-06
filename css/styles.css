@@ -559,6 +559,15 @@ a {
   line-height: 1.8;
 }
 
+.page__text--highlight {
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: rgba(247, 240, 226, 0.7);
+  font-size: 15px;
+}
+
 .page__note {
   max-width: 420px;
   margin: 18px auto 0;
