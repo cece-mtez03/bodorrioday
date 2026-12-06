@@ -27,9 +27,14 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--paper-light);
   color: var(--ink);
   font-family: "Montserrat", Arial, sans-serif;
+}
+
+/* Bloquea el scroll hasta que se abran las puertas */
+body.is-locked {
+  overflow: hidden;
 }
 
 button,
@@ -61,100 +66,27 @@ a {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.58), transparent 38%),
-    var(--paper-light);
+  background: var(--paper-light);
 }
 
-/*
- * Esta capa está separada de las puertas.
- * Aquí podremos colocar posteriormente el paisaje de fondo
- * definitivo sin modificar la animación de las hojas.
- */
-.mountain-layer {
-  position: absolute;
-  left: 50%;
-  bottom: -2%;
-  width: min(100%, 1500px);
-  height: 48%;
-  transform: translateX(-50%);
-  opacity: 0.22;
-  background:
-    linear-gradient(
-      160deg,
-      transparent 0 24%,
-      rgba(63, 66, 51, 0.16) 24.2% 25%,
-      transparent 25.2% 39%,
-      rgba(63, 66, 51, 0.12) 39.2% 40%,
-      transparent 40.2%
-    );
-  clip-path: polygon(
-    0 72%, 9% 58%, 17% 68%, 28% 39%, 38% 61%,
-    49% 35%, 58% 60%, 68% 44%, 78% 64%, 88% 50%,
-    100% 70%, 100% 100%, 0 100%
-  );
-  pointer-events: none;
-}
-
-.entrance-glow {
+/* Imagen que se descubre al abrir las puertas */
+.opening-image {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at center, rgba(255, 250, 235, 0.72), transparent 28%),
-    linear-gradient(to bottom, transparent 58%, rgba(63, 66, 51, 0.08));
-  pointer-events: none;
-}
-
-.reveal-content {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  padding: 24px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   opacity: 0;
-  transform: scale(0.96);
+  transform: scale(1.04);
   transition:
-    opacity 1s ease 0.65s,
-    transform 1.15s ease 0.65s;
+    opacity 1s ease 0.5s,
+    transform 2.2s ease 0.5s;
 }
 
-.entrance.is-open .reveal-content {
+.entrance.is-open .opening-image {
   opacity: 1;
   transform: scale(1);
-}
-
-.monogram {
-  margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(80px, 15vw, 150px);
-  line-height: 0.8;
-  letter-spacing: 0.04em;
-}
-
-.monogram span {
-  font-size: 0.52em;
-  vertical-align: middle;
-}
-
-.reveal-content h1 {
-  margin: 28px 0 8px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(30px, 5vw, 58px);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-}
-
-.date {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.25em;
-}
-
-.tagline {
-  margin: 18px 0 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 23px;
 }
 
 /* ---------- Puertas ---------- */
@@ -282,19 +214,57 @@ a {
   pointer-events: none;
 }
 
+/* ---------- Indicador de scroll ---------- */
+
+.scroll-cue {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease 1.8s;
+}
+
+.scroll-cue i {
+  font-style: normal;
+  font-size: 18px;
+  animation: cue-bounce 1.8s ease-in-out infinite;
+}
+
+.entrance.is-open .scroll-cue {
+  opacity: 0.75;
+  pointer-events: auto;
+}
+
+@keyframes cue-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
 /* ---------- Home ---------- */
 
 .home {
   display: block;
   max-width: 860px;
   margin: 0 auto;
-  padding: 75px 22px 50px;
+  padding: 20px 22px 50px;
   opacity: 0;
   transform: translateY(25px);
   pointer-events: none;
   transition:
-    opacity 0.8s ease 1.25s,
-    transform 0.9s ease 1.25s;
+    opacity 0.8s ease 0.2s,
+    transform 0.9s ease 0.2s;
 }
 
 .home.is-visible {
@@ -303,131 +273,19 @@ a {
   pointer-events: auto;
 }
 
-.hero {
-  padding: 15px 0 35px;
-  text-align: center;
-}
-
-.hero__date {
-  margin: 0;
-  font-size: 11px;
-  letter-spacing: 0.25em;
-}
-
-.hero h2 {
-  margin: 10px 0 5px;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(50px, 10vw, 78px);
-  font-weight: 500;
-  line-height: 0.95;
-}
-
-.hero h2 span {
-  font-size: 0.7em;
-}
-
-.hero > p:last-child {
-  margin: 16px 0 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 21px;
-}
-
-/* ---------- Menú ---------- */
-
-.menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.menu-card {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  align-items: center;
-  min-height: 86px;
-  gap: 14px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: rgba(241, 227, 199, 0.72);
-  text-decoration: none;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.menu-card:hover {
-  transform: translateY(-2px);
-  background: rgba(247, 240, 226, 0.8);
-  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.08);
-}
-
-.menu-card__icon {
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-}
-
-.menu-card strong {
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-  font-weight: 600;
-}
-
-.menu-card small {
-  display: block;
-  margin-top: 2px;
-  color: var(--ink-soft);
-  font-size: 10px;
-  line-height: 1.45;
-}
-
-/* ---------- RSVP ---------- */
-
-.rsvp {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin: 16px 0 55px;
-  padding: 18px 20px;
-  border-radius: 4px;
-  color: var(--white);
-  background: var(--ink);
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.rsvp:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.18);
-}
-
-.rsvp__icon {
-  font-size: 27px;
-}
-
-.rsvp strong {
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-}
-
-.rsvp small {
-  display: block;
-  margin-top: 3px;
-  opacity: 0.78;
-  font-size: 10px;
-}
-
 /* ---------- Secciones ---------- */
 
 .content-section {
-  margin-top: 55px;
+  margin-top: 40px;
   padding: 42px 4px 0;
   border-top: 1px solid var(--line);
+  text-align: center;
   scroll-margin-top: 20px;
+}
+
+.content-section:first-child {
+  margin-top: 0;
+  border-top: 0;
 }
 
 .section-kicker {
@@ -439,18 +297,133 @@ a {
 }
 
 .content-section h3 {
-  margin: 0 0 8px;
+  margin: 0 0 14px;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 40px;
   font-weight: 500;
 }
 
-.content-section > p:last-child {
-  max-width: 600px;
-  margin: 0;
+.content-section > p:not(.section-kicker) {
+  max-width: 520px;
+  margin: 0 auto 22px;
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.8;
+}
+
+/* ---------- Botones ---------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: rgba(247, 240, 226, 0.8);
+  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.12);
+}
+
+.button--solid {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.button--solid:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Ubicación ---------- */
+
+.location-card {
+  display: block;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(63, 66, 51, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(63, 66, 51, 0.18);
+}
+
+.location-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Timeline vertical ---------- */
+
+.timeline {
+  position: relative;
+  max-width: 420px;
+  margin: 10px auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+/* línea central */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 82px;
+  width: 1px;
+  background: var(--line);
+}
+
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  column-gap: 40px;
+  align-items: center;
+  padding: 16px 0;
+}
+
+/* punto */
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 77px;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-light);
+  transform: translateY(-50%);
+}
+
+.timeline time {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-align: right;
+}
+
+.timeline span {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  line-height: 1.1;
 }
 
 /* ---------- Footer ---------- */
@@ -479,11 +452,7 @@ a {
     min-height: 100svh;
   }
 
-  /*
-   * En móvil mantenemos la imagen completa dentro del ancho disponible
-   * sin deformarla. La composición se centra y se recorta verticalmente
-   * si el viewport es muy alto.
-   */
+  /* Las puertas mantienen su proporción sin deformarse */
   .door {
     background-size: auto 100%;
   }
@@ -495,27 +464,20 @@ a {
   .door--right {
     background-position: right center;
   }
-
-  .menu {
-    grid-template-columns: 1fr;
-  }
-
-  .home {
-    padding-top: 55px;
-  }
 }
 
-@media (orientation: landscape) and (max-height: 600px) {
-  .open-button {
-    bottom: 16px;
+/* En pantallas verticales la imagen se ajusta al ancho para no recortar el texto */
+@media (max-aspect-ratio: 1/1) {
+  .opening-image {
+    height: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%) scale(1.04);
+    object-fit: contain;
   }
 
-  .reveal-content {
-    transform: scale(0.82);
-  }
-
-  .entrance.is-open .reveal-content {
-    transform: scale(0.88);
+  .entrance.is-open .opening-image {
+    transform: translateY(-50%) scale(1);
   }
 }
 
@@ -527,9 +489,12 @@ a {
   }
 
   .door,
-  .reveal-content,
+  .opening-image,
   .open-button,
+  .scroll-cue,
+  .scroll-cue i,
   .home {
     transition: none;
+    animation: none;
   }
 }

@@ -16,9 +16,9 @@ function openDoors() {
 
   entrance.classList.add("is-open");
 
-  // Esperamos a que la apertura esté prácticamente terminada
-  // antes de activar la navegación de la home.
+  // Tras la apertura, se desbloquea el scroll y se muestran las secciones.
   window.setTimeout(() => {
+    document.body.classList.remove("is-locked");
     home.classList.add("is-visible");
     home.setAttribute("aria-hidden", "false");
   }, 1050);
