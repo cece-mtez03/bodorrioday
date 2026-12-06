@@ -23,7 +23,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 - `assets/larache.png` → ilustración de la carta Ubicación.
 - `assets/dia.png` → ilustración de la carta El día.
 - `assets/album.png` → ilustración de la carta Álbum.
-- `assets/rsvp.png` → ilustración de la carta Confirma tu asistencia.
+- `assets/RSVP.png` → ilustración de la carta Confirma tu asistencia.
 
 ## Cómo editar
 

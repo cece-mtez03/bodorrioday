@@ -95,3 +95,23 @@ function showView(view) {
 
 openDay.addEventListener("click", () => showView("day"));
 homeButton.addEventListener("click", () => showView("menu"));
+
+/* ---------- 4. Precarga en segundo plano ---------- */
+
+// Cuando la página ya ha cargado y el navegador está libre, se descargan
+// las imágenes del menú (están ocultas y no se pedirían hasta entrar).
+function preloadMenuImages() {
+  document.querySelectorAll(".card__art img").forEach((img) => {
+    const preload = new Image();
+    preload.decoding = "async";
+    preload.src = img.currentSrc || img.src;
+  });
+}
+
+window.addEventListener("load", () => {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preloadMenuImages, { timeout: 3000 });
+  } else {
+    window.setTimeout(preloadMenuImages, 1200);
+  }
+});
