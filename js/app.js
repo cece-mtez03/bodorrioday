@@ -8,9 +8,6 @@ const doors = document.querySelector("#doors");
 const openButton = document.querySelector("#openButton");
 const enterButton = document.querySelector("#enterButton");
 const home = document.querySelector("#home");
-const menuView = document.querySelector("#menuView");
-const dayView = document.querySelector("#dayView");
-const openDay = document.querySelector("#openDay");
 const homeButton = document.querySelector("#homeButton");
 
 /* ---------- 0. Proporción real de las puertas (horizontal / vertical) ---------- */
@@ -85,16 +82,51 @@ function enterMenu() {
 
 entrance.addEventListener("click", enterMenu);
 
-/* ---------- 3. Vistas: menú ↔ El día ---------- */
+/* ---------- 3. Vistas: menú ↔ páginas interiores ---------- */
 
-function showView(view) {
-  menuView.hidden = view !== "menu";
-  dayView.hidden = view !== "day";
-  window.scrollTo({ top: 0, behavior: "auto" });
+const viewEls = document.querySelectorAll(".view");
+
+function showView(name, { push = true } = {}) {
+  const active = document.querySelector(`.view[data-view="${name}"]`);
+  if (!active) return;
+
+  viewEls.forEach((view) => {
+    view.hidden = view !== active;
+  });
+
+  // El botón de inicio (casa) aparece en todas las páginas menos en el menú.
+  homeButton.hidden = name === "menu";
+
+  // El mapa y el formulario solo se descargan cuando se abren por primera vez.
+  active.querySelectorAll("iframe[data-src]").forEach((frame) => {
+    frame.src = frame.dataset.src;
+    frame.removeAttribute("data-src");
+  });
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  // Así el botón "atrás" del móvil vuelve al menú en lugar de salir de la web.
+  if (push && name !== "menu") {
+    history.pushState({ view: name }, "");
+  }
 }
 
-openDay.addEventListener("click", () => showView("day"));
-homeButton.addEventListener("click", () => showView("menu"));
+document.querySelectorAll("[data-open]").forEach((button) => {
+  button.addEventListener("click", () => showView(button.dataset.open));
+});
+
+homeButton.addEventListener("click", () => {
+  if (history.state && history.state.view) {
+    history.back();
+  } else {
+    showView("menu", { push: false });
+  }
+});
+
+window.addEventListener("popstate", (event) => {
+  const view = event.state && event.state.view ? event.state.view : "menu";
+  showView(view, { push: false });
+});
 
 /* ---------- 4. Precarga en segundo plano ---------- */
 

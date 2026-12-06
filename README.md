@@ -7,11 +7,12 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 1. La web arranca con unas puertas cerradas y el botón «Toca para abrir».
 2. Al hacer click, las puertas se abren y aparece la imagen de las montañas (`opening-horizontal.webp` en horizontal y `opening-vertical.webp` en vertical) con la fecha.
 3. Al hacer click de nuevo («Toca para entrar») se pasa al menú de tarjetas.
-4. El menú son cuatro cartas (estilo juego de cartas, marco verde y dorado; en móvil se desliza en horizontal):
-   - **Ubicación**: tarjeta con la imagen de Larache; al pulsarla se abre Google Maps.
-   - **El día**: abre el horario (timeline vertical) y un botón **Inicio** para volver a las tarjetas.
-   - **Álbum**: abre el álbum de fotos compartido.
-   - **Confirma tu asistencia**: abre el formulario de confirmación.
+4. El menú son cuatro cartas. Cada una abre una página dentro de la propia web (sin abrir pestañas nuevas):
+   - **Ubicación**: mapa de Google incrustado y botón «Cómo llegar con Google Maps».
+   - **El día**: horario (timeline vertical).
+   - **Álbum**: imagen de vista previa y botón al álbum de Google Fotos (Google Fotos no permite incrustarse, así que ese enlace sí se abre fuera).
+   - **Confirma tu asistencia**: formulario de Google incrustado.
+5. En todas las páginas interiores hay un botón con forma de casa (arriba a la izquierda) para volver al menú. El botón «atrás» del móvil también vuelve al menú.
 
 ## Estructura
 
@@ -27,6 +28,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 
 ## Cómo editar
 
+- **Alto del formulario**: variable `--form-height` en `.embed--form` de `css/styles.css` (si el formulario se corta o sobra espacio).
 - **Horarios del timeline**: en `index.html`, dentro de `<ol class="timeline">`, cada `<li>` tiene una hora (`<time>`) y un texto (`<span>`).
 - **Cartas**: en `index.html`, cada `<a class="card">` tiene tipo (`card__type`), título, ilustración (`card__art`), banner, estrellas y texto de efecto. Para cambiar la ilustración de una carta, sustituye el archivo correspondiente de `assets/` manteniendo el nombre.
 - **Imágenes**: sustituye los archivos de `assets/` manteniendo el mismo nombre.

@@ -45,7 +45,7 @@
     <section class="home" id="home" hidden>
 
       <!-- VISTA: MENÚ DE TARJETAS -->
-      <div class="view" id="menuView">
+      <div class="view" id="menuView" data-view="menu">
         <header class="hero">
           <p class="hero__date">06 · 03 · 2027</p>
           <h2>Conchi <span>&amp;</span> Sergio</h2>
@@ -55,7 +55,7 @@
         <nav class="menu" aria-label="Información de la boda">
 
           <!-- Carta: Ubicación -->
-          <a class="card" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
+          <button class="card" type="button" data-open="map">
             <span class="card__frame">
               <span class="card__type">Lugar</span>
               <span class="card__panel">
@@ -71,10 +71,10 @@
                 </span>
               </span>
             </span>
-          </a>
+          </button>
 
           <!-- Carta: El día -->
-          <button class="card" id="openDay" type="button">
+          <button class="card" type="button" data-open="day">
             <span class="card__frame">
               <span class="card__type">Evento</span>
               <span class="card__panel">
@@ -93,7 +93,7 @@
           </button>
 
           <!-- Carta: Álbum -->
-          <a class="card" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
+          <button class="card" type="button" data-open="album">
             <span class="card__frame">
               <span class="card__type">Objeto</span>
               <span class="card__panel">
@@ -109,10 +109,10 @@
                 </span>
               </span>
             </span>
-          </a>
+          </button>
 
           <!-- Carta: Confirma tu asistencia -->
-          <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+          <button class="card" type="button" data-open="rsvp">
             <span class="card__frame">
               <span class="card__type">Misión</span>
               <span class="card__panel">
@@ -128,7 +128,7 @@
                 </span>
               </span>
             </span>
-          </a>
+          </button>
         </nav>
         <p class="menu-hint" aria-hidden="true">Desliza para ver todas las cartas →</p>
 
@@ -139,13 +139,35 @@
         </footer>
       </div>
 
-      <!-- VISTA: EL DÍA -->
-      <div class="view" id="dayView" hidden>
-        <button class="home-button" id="homeButton" type="button">
-          <span aria-hidden="true">⌂</span> Inicio
-        </button>
+      <!-- Botón de inicio (casa): el mismo en todas las vistas -->
+      <button class="home-button" id="homeButton" type="button" aria-label="Volver al inicio" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 11.2 12 3.8l9 7.4"/>
+          <path d="M5.5 9.8V20h4.7v-5.6h3.6V20h4.7V9.8"/>
+        </svg>
+      </button>
 
-        <section class="day">
+      <!-- VISTA: UBICACIÓN -->
+      <div class="view" data-view="map" hidden>
+        <section class="page">
+          <p class="section-kicker">El lugar</p>
+          <h3>Ubicación</h3>
+
+          <div class="embed embed--map">
+            <iframe title="Mapa con la ubicación de Larache"
+                    data-src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12575.983772171054!2d-1.0178302!3d38.0005551!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6382a773427689%3A0x4aa1cb091bd8e5e!2sLarache!5e0!3m2!1ses!2ses!4v1796575776207!5m2!1ses!2ses"
+                    allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+          <a class="button" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
+            Cómo llegar con Google Maps
+          </a>
+        </section>
+      </div>
+
+      <!-- VISTA: EL DÍA -->
+      <div class="view" data-view="day" hidden>
+        <section class="page">
           <p class="section-kicker">06 · 03 · 2027</p>
           <h3>El día</h3>
 
@@ -157,6 +179,42 @@
             <li><time>21:00</time><span>Recena</span></li>
             <li><time>22:00</time><span>Despedida</span></li>
           </ol>
+        </section>
+      </div>
+
+      <!-- VISTA: ÁLBUM -->
+      <div class="view" data-view="album" hidden>
+        <section class="page">
+          <p class="section-kicker">Recuerdos</p>
+          <h3>Álbum de la boda</h3>
+          <p class="page__text">Comparte y descubre las fotos de nuestro día.</p>
+
+          <a class="album-preview" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
+            <img src="https://lh3.googleusercontent.com/pw/AP1GczMo7WZ8hD-vwFCrRT6Fn52lNBFqVziSfP3dqG6c7D4teLBhKNUt5-EbZ-AJ9E55rbFrgnH_Y3D6hJjIJ4RleERsKMUMW7etrHKkabkcsImOXfGqOn4=w600-h315-p-k"
+                 width="600" height="315" alt="Abrir el álbum de fotos de la boda"
+                 loading="lazy" decoding="async">
+          </a>
+
+          <a class="button button--solid" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
+            Ver y subir fotos
+          </a>
+
+          <p class="page__note">
+            El álbum se abre en Google Fotos. Para volver aquí, pulsa «atrás» o cierra esa pestaña.
+          </p>
+        </section>
+      </div>
+
+      <!-- VISTA: CONFIRMA TU ASISTENCIA -->
+      <div class="view" data-view="rsvp" hidden>
+        <section class="page">
+          <p class="section-kicker">Te esperamos</p>
+          <h3>Confirma tu asistencia</h3>
+
+          <div class="embed embed--form">
+            <iframe title="Formulario para confirmar la asistencia"
+                    data-src="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?embedded=true">Cargando…</iframe>
+          </div>
         </section>
       </div>
 

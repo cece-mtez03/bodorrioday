@@ -511,34 +511,154 @@ a {
 
 /* ---------- Vista: El día ---------- */
 
+/* Botón de inicio (casa), fijo y grande para que se vea y se pulse fácil */
 .home-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 14px;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
   border: 1px solid var(--ink);
-  border-radius: 999px;
-  color: var(--ink);
-  background: transparent;
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--ink);
+  box-shadow: 0 6px 18px rgba(63, 66, 51, 0.28);
   cursor: pointer;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-button[hidden] {
+  display: none;
 }
 
 .home-button:hover {
-  background: rgba(247, 240, 226, 0.8);
   transform: translateY(-1px);
+  box-shadow: 0 9px 22px rgba(63, 66, 51, 0.34);
 }
 
-.home-button span {
-  font-size: 15px;
+.home-button svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.day {
-  padding-top: 36px;
+/* Páginas interiores */
+.page__text {
+  max-width: 520px;
+  margin: 0 auto 22px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.page__note {
+  max-width: 420px;
+  margin: 18px auto 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Botones */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 14px 28px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background: rgba(247, 240, 226, 0.8);
+  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.12);
+}
+
+.button--solid {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.button--solid:hover {
+  color: var(--white);
+  background: var(--ink);
+}
+
+/* Contenido incrustado (mapa y formulario) */
+.embed {
+  width: 100%;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgba(241, 227, 199, 0.6);
+  box-shadow: 0 10px 30px rgba(63, 66, 51, 0.12);
+}
+
+.embed iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.embed--map {
+  max-width: 720px;
+  aspect-ratio: 4 / 3;
+  max-height: 70svh;
+}
+
+.embed--form {
+  --form-height: 1328px;
+  max-width: 640px;
+  height: var(--form-height);
+}
+
+/* Vista previa del álbum */
+.album-preview {
+  display: block;
+  max-width: 600px;
+  margin: 0 auto 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(63, 66, 51, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.album-preview:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(63, 66, 51, 0.18);
+}
+
+.album-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 315;
+  object-fit: cover;
+}
+
+.page {
+  padding-top: 44px;
   text-align: center;
 }
 
@@ -550,7 +670,7 @@ a {
   text-transform: uppercase;
 }
 
-.day h3 {
+.page h3 {
   margin: 0 0 14px;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 40px;
@@ -664,6 +784,15 @@ a {
 
   .home {
     padding-top: 40px;
+  }
+
+  .embed--map {
+    aspect-ratio: 3 / 4;
+    max-height: none;
+  }
+
+  .embed--form {
+    --form-height: 1600px;
   }
 }
 
