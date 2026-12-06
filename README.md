@@ -12,7 +12,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
    - **El día**: horario (timeline vertical).
    - **Álbum**: imagen de vista previa y botón al álbum de Google Fotos (Google Fotos no permite incrustarse, así que ese enlace sí se abre fuera).
    - **Confirma tu asistencia**: formulario de Google incrustado.
-5. En todas las páginas interiores hay un botón con forma de casa (arriba a la izquierda) para volver al menú. El botón «atrás» del móvil también vuelve al menú.
+5. En todas las páginas interiores hay un botón con forma de casa (arriba a la derecha) para volver al menú. El botón «atrás» del móvil también vuelve al menú.
 
 ## Estructura
 
