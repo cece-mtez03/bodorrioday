@@ -7,7 +7,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 1. La web arranca con unas puertas cerradas y el botón «Toca para abrir».
 2. Al hacer click, las puertas se abren y aparece la imagen de las montañas (`opening.png`) con la fecha.
 3. Al hacer click de nuevo («Toca para entrar») se pasa al menú de tarjetas.
-4. Desde el menú:
+4. El menú son cuatro cartas (estilo juego de cartas, marco verde y dorado; en móvil se desliza en horizontal):
    - **Ubicación**: tarjeta con la imagen de Larache; al pulsarla se abre Google Maps.
    - **El día**: abre el horario (timeline vertical) y un botón **Inicio** para volver a las tarjetas.
    - **Álbum**: abre el álbum de fotos compartido.
@@ -25,6 +25,7 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 ## Cómo editar
 
 - **Horarios del timeline**: en `index.html`, dentro de `<ol class="timeline">`, cada `<li>` tiene una hora (`<time>`) y un texto (`<span>`).
+- **Cartas**: en `index.html`, cada `<a class="card">` tiene tipo (`card__type`), título, ilustración (`card__art`), banner, estrellas y texto de efecto. Para usar una ilustración propia en una carta, sustituye el `<span class="card__glyph">` por un `<img src="assets/tu-imagen.png" alt="">`.
 - **Imágenes**: sustituye los archivos de `assets/` manteniendo el mismo nombre.
 - **Colores y tipografías**: variables `:root` al principio de `css/styles.css`.
 

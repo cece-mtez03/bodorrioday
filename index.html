@@ -49,41 +49,83 @@
 
         <nav class="menu" aria-label="Información de la boda">
 
-          <a class="menu-card menu-card--image" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
-            <img src="assets/larache.png" alt="Larache, el lugar de la celebración" loading="lazy">
-            <span class="menu-card__body">
-              <span class="menu-card__icon">⌖</span>
-              <span>
-                <strong>Ubicación</strong>
-                <small>Toca para ver el mapa y cómo llegar</small>
+          <!-- Carta: Ubicación -->
+          <a class="card" href="https://maps.app.goo.gl/ZQ5xn4k7MBup7bTv6" target="_blank" rel="noopener noreferrer">
+            <span class="card__frame">
+              <span class="card__type">Lugar</span>
+              <span class="card__panel">
+                <strong class="card__title">Ubicación</strong>
+                <span class="card__art">
+                  <img src="assets/larache.png" alt="Larache, el lugar de la celebración" loading="lazy">
+                </span>
+                <span class="card__banner">Destino: Larache</span>
+                <span class="card__stars" aria-hidden="true">★★★★★</span>
+                <span class="card__effect">
+                  <b>Efecto:</b>
+                  Encuentra el camino hasta nuestro gran día.
+                </span>
               </span>
             </span>
           </a>
 
-          <button class="menu-card" id="openDay" type="button">
-            <span class="menu-card__icon">◷</span>
-            <span>
-              <strong>El día</strong>
-              <small>Todo lo que ocurrirá</small>
+          <!-- Carta: El día -->
+          <button class="card" id="openDay" type="button">
+            <span class="card__frame">
+              <span class="card__type">Evento</span>
+              <span class="card__panel">
+                <strong class="card__title">El día</strong>
+                <span class="card__art">
+                  <span class="card__glyph" aria-hidden="true">◷</span>
+                </span>
+                <span class="card__banner">Fecha: 06 · 03 · 2027</span>
+                <span class="card__stars" aria-hidden="true">★★★★★</span>
+                <span class="card__effect">
+                  <b>Efecto:</b>
+                  Descubre cada momento, de la ceremonia a la despedida.
+                </span>
+              </span>
             </span>
           </button>
 
-          <a class="menu-card" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
-            <span class="menu-card__icon">▧</span>
-            <span>
-              <strong>Álbum</strong>
-              <small>Comparte y descubre nuestras fotos</small>
+          <!-- Carta: Álbum -->
+          <a class="card" href="https://photos.app.goo.gl/dNABcMGMeyC4RzkK8" target="_blank" rel="noopener noreferrer">
+            <span class="card__frame">
+              <span class="card__type">Objeto</span>
+              <span class="card__panel">
+                <strong class="card__title">Álbum de la boda</strong>
+                <span class="card__art">
+                  <span class="card__glyph" aria-hidden="true">▧</span>
+                </span>
+                <span class="card__banner">Rareza: Legendario</span>
+                <span class="card__stars" aria-hidden="true">★★★★★</span>
+                <span class="card__effect">
+                  <b>Efecto:</b>
+                  Cada foto compartida mantiene vivos los recuerdos de nuestra aventura.
+                </span>
+              </span>
             </span>
           </a>
 
-          <a class="menu-card menu-card--solid" href="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
-            <span class="menu-card__icon">✓</span>
-            <span>
-              <strong>Confirma tu asistencia</strong>
-              <small>Nos hace mucha ilusión saber que vienes</small>
+          <!-- Carta: Confirma tu asistencia -->
+          <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLScTw8RaUpifQoXJpc_rjD3cHVzClT2eEHlQMMsR7kpNb4SPkA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+            <span class="card__frame">
+              <span class="card__type">Misión</span>
+              <span class="card__panel">
+                <strong class="card__title">Confirma tu asistencia</strong>
+                <span class="card__art">
+                  <span class="card__glyph" aria-hidden="true">✓</span>
+                </span>
+                <span class="card__banner">Misión: Confirmar</span>
+                <span class="card__stars" aria-hidden="true">★★★★★</span>
+                <span class="card__effect">
+                  <b>Efecto:</b>
+                  Nos hace mucha ilusión saber que vienes.
+                </span>
+              </span>
             </span>
           </a>
         </nav>
+        <p class="menu-hint" aria-hidden="true">Desliza para ver todas las cartas →</p>
 
         <footer class="footer">
           <p>Con cariño</p>

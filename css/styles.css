@@ -315,100 +315,178 @@ a {
   font-size: 21px;
 }
 
-/* ---------- Tarjetas del menú ---------- */
+/* ---------- Cartas del menú ---------- */
 
 .menu {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 26px 22px;
+  justify-items: center;
 }
 
-.menu-card {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  align-items: center;
-  min-height: 86px;
-  gap: 14px;
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--ink);
-  background: rgba(241, 227, 199, 0.72);
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.menu-card:hover {
-  transform: translateY(-2px);
-  background: rgba(247, 240, 226, 0.8);
-  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.08);
-}
-
-.menu-card__icon {
-  display: grid;
-  place-items: center;
-  font-size: 25px;
-}
-
-.menu-card strong {
-  display: block;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 25px;
-  font-weight: 600;
-}
-
-.menu-card small {
-  display: block;
-  margin-top: 2px;
+.menu-hint {
+  display: none;
+  margin: 2px 0 0;
+  text-align: center;
   color: var(--ink-soft);
   font-size: 10px;
-  line-height: 1.45;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-/* Tarjeta de ubicación: la imagen de Larache es la protagonista */
-.menu-card--image {
-  grid-column: 1 / -1;
-  display: block;
-  padding: 0;
-  overflow: hidden;
-}
+.card {
+  --gold: #c9a35b;
+  --gold-soft: rgba(201, 163, 91, 0.55);
+  --green: #16301f;
+  --brown: #2c2113;
 
-.menu-card--image img {
+  container-type: inline-size;
+  position: relative;
   display: block;
   width: 100%;
-  height: auto;
+  max-width: 340px;
+  aspect-ratio: 5 / 7;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  color: var(--brown);
+  background:
+    radial-gradient(circle at 50% 0%, #25472f, transparent 70%),
+    var(--green);
+  box-shadow:
+    0 14px 30px rgba(22, 36, 24, 0.28),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.menu-card__body {
-  display: grid;
-  grid-template-columns: 42px 1fr;
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 20px 38px rgba(22, 36, 24, 0.34),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Marco verde con doble filo dorado */
+.card__frame {
+  position: absolute;
+  inset: 3.2cqw;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  border-top: 1px solid var(--line);
+  padding: 2.4cqw 5cqw 5cqw;
+  border: 0.6cqw solid var(--gold);
+  border-radius: 3cqw;
+  box-shadow:
+    inset 0 0 0 1.6cqw var(--green),
+    inset 0 0 0 2cqw var(--gold-soft);
 }
 
-/* Tarjeta de confirmar asistencia */
-.menu-card--solid {
-  grid-column: 1 / -1;
-  color: var(--white);
-  background: var(--ink);
+.card__type {
+  margin: 1.2cqw 0 3.6cqw;
+  color: var(--gold);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 7cqw;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
-.menu-card--solid:hover {
-  background: var(--ink);
-  box-shadow: 0 8px 20px rgba(63, 66, 51, 0.18);
+/* Pergamino interior */
+.card__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 0;
+  padding: 3.4cqw 4.4cqw 4cqw;
+  border: 0.5cqw solid rgba(201, 163, 91, 0.75);
+  border-radius: 1.6cqw;
+  background:
+    radial-gradient(circle at 50% 30%, #f1e3bb, #dec58d 72%, #c9a96b);
+  box-shadow: inset 0 0 9cqw rgba(110, 70, 20, 0.38);
 }
 
-.menu-card--solid small {
-  color: inherit;
-  opacity: 0.78;
+.card__title {
+  display: block;
+  margin: 0.6cqw 0 3cqw;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.card__art {
+  display: grid;
+  place-items: center;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 0.45cqw solid rgba(60, 40, 15, 0.55);
+  background: rgba(255, 248, 225, 0.35);
+  box-shadow: inset 0 0 6cqw rgba(110, 70, 20, 0.25);
+}
+
+.card__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__glyph {
+  color: #6d5326;
+  font-size: 26cqw;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.card__banner {
+  width: 106%;
+  margin-top: 3.2cqw;
+  padding: 1.8cqw 3cqw;
+  border: 0.4cqw solid rgba(60, 40, 15, 0.6);
+  background: linear-gradient(#ead9a8, #d6bb82);
+  box-shadow: 0 0.6cqw 1.6cqw rgba(60, 40, 15, 0.25);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 5.8cqw;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.card__stars {
+  margin-top: 2cqw;
+  color: #b3822a;
+  font-size: 6.4cqw;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-shadow: 0 0.4cqw 0.6cqw rgba(60, 40, 15, 0.35);
+}
+
+.card__effect {
+  margin-top: 1.6cqw;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 4.7cqw;
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.card__effect b {
+  display: block;
+  font-size: 5.8cqw;
+  font-weight: 700;
 }
 
 /* ---------- Vista: El día ---------- */
@@ -557,7 +635,24 @@ a {
   }
 
   .menu {
-    grid-template-columns: 1fr;
+    display: flex;
+    gap: 16px;
+    margin: 0 -22px;
+    padding: 8px 22px 22px;
+    overflow-x: auto;
+    scroll-padding: 0 22px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .card {
+    flex: 0 0 76%;
+    max-width: none;
+    scroll-snap-align: center;
+  }
+
+  .menu-hint {
+    display: block;
   }
 
   .home {
@@ -592,6 +687,7 @@ a {
   .open-button,
   .enter-button,
   .entrance,
+  .card,
   .home {
     transition: none;
     animation: none;
