@@ -19,8 +19,8 @@ const portraitQuery = window.matchMedia("(orientation: portrait)");
 
 function updateDoorsRatio() {
   const src = portraitQuery.matches
-    ? "assets/doors-vertical.png"
-    : "assets/doors-horizontal.png";
+    ? "assets/doors-vertical.webp"
+    : "assets/doors-horizontal.webp";
   const img = new Image();
 
   img.onload = () => {

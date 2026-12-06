@@ -91,7 +91,7 @@ a {
    * Las puertas se dibujan como una sola imagen "cover" partida en dos hojas.
    * --doors-ratio = ancho / alto de la imagen (app.js lo ajusta al valor real).
    */
-  --doors-ratio: 1.78;
+  --doors-ratio: 1.777;
   --doors-h: max(max(100svh, 520px), calc(100vw / var(--doors-ratio)));
   --doors-w: calc(var(--doors-h) * var(--doors-ratio));
 
@@ -111,7 +111,7 @@ a {
   border: 0;
   cursor: pointer;
   background-color: var(--paper-light);
-  background-image: url("../assets/doors-horizontal.png");
+  background-image: url("../assets/doors-horizontal.webp");
   background-repeat: no-repeat;
   background-size: var(--doors-w) var(--doors-h);
   box-shadow:
@@ -139,11 +139,11 @@ a {
 
 @media (orientation: portrait) {
   .doors {
-    --doors-ratio: 0.667;
+    --doors-ratio: 0.563;
   }
 
   .door {
-    background-image: url("../assets/doors-vertical.png");
+    background-image: url("../assets/doors-vertical.webp");
   }
 }
 
