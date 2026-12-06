@@ -20,12 +20,15 @@ Web de la boda de Conchi & Sergio (06 · 03 · 2027) en HTML + CSS + JavaScript.
 - `js/app.js` → interacción de apertura de las puertas.
 - `assets/doors-horizontal.png` → ilustración horizontal de las puertas.
 - `assets/opening.png` → imagen que se descubre al abrir las puertas.
-- `assets/larache.png` → imagen de la tarjeta Ubicación.
+- `assets/larache.png` → ilustración de la carta Ubicación.
+- `assets/dia.png` → ilustración de la carta El día.
+- `assets/album.png` → ilustración de la carta Álbum.
+- `assets/rsvp.png` → ilustración de la carta Confirma tu asistencia.
 
 ## Cómo editar
 
 - **Horarios del timeline**: en `index.html`, dentro de `<ol class="timeline">`, cada `<li>` tiene una hora (`<time>`) y un texto (`<span>`).
-- **Cartas**: en `index.html`, cada `<a class="card">` tiene tipo (`card__type`), título, ilustración (`card__art`), banner, estrellas y texto de efecto. Para usar una ilustración propia en una carta, sustituye el `<span class="card__glyph">` por un `<img src="assets/tu-imagen.png" alt="">`.
+- **Cartas**: en `index.html`, cada `<a class="card">` tiene tipo (`card__type`), título, ilustración (`card__art`), banner, estrellas y texto de efecto. Para cambiar la ilustración de una carta, sustituye el archivo correspondiente de `assets/` manteniendo el nombre.
 - **Imágenes**: sustituye los archivos de `assets/` manteniendo el mismo nombre.
 - **Colores y tipografías**: variables `:root` al principio de `css/styles.css`.
 
